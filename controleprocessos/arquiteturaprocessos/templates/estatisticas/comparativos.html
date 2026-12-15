@@ -5,16 +5,15 @@
 Comparativos
 {% endblock %}
 
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/estatisticas.css' %}">
+{% endblock %}
+
 {% block body %}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
-<style>
-.canvas-grafico{
-    height:400px !important;
-}
-</style>
 
 <div class="container mx-auto max-w-[1200px] px-4">
 

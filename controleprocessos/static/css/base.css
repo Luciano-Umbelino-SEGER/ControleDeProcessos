@@ -1,3 +1,9 @@
+/* =========================================================
+   SIGEMP – base.css
+   Elementos globais do layout: [x-cloak] e menu lateral.
+   Centralização do CSS – Entrega A (regras copiadas sem alteração).
+   ========================================================= */
+
 /* =========================================
  <!-- Ocultar elementos antes do Alpine -->
  ========================================= */
@@ -69,112 +75,3 @@ aside {
         padding-bottom: 0.2rem !important;
     }
 }
-
-input.campo-herdado:focus,
-select.campo-herdado:focus,
-textarea.campo-herdado:focus {
-    outline: none !important;
-    box-shadow: none !important;
-}
-.campo-herdado {
-    background-color: #f3f4f6 !important;
-    color: #374151 !important;
-    cursor: not-allowed;
-    opacity: 1 !important;
-
-    pointer-events: none;
-}
-
-/* =========================================================
-   SELECT2 PADRÃO SISTEMA
-   ========================================================= */
-
-/* Largura */
-.select2-container {
-    width: 100% !important;
-}
-
-/* Caixa principal */
-.select2-container .select2-selection--single {
-    height: 42px !important;
-    border: 1px solid #d1d5db !important; /* gray-300 */
-    border-radius: 0.375rem !important;  /* rounded-md */
-    display: flex;
-    align-items: center;
-    padding-left: 0 !important; /* 🔥 remove espaçamento fantasma */
-}
-
-/* Texto interno */
-.select2-container--default .select2-selection--single .select2-selection__rendered {
-    line-height: normal !important;
-    padding-left: 12px !important;
-    padding-right: 30px !important; /* espaço da seta */
-    margin-left: 0 !important;
-    color: #111827 !important;
-}
-
-/* Seta */
-.select2-container--default .select2-selection--single .select2-selection__arrow {
-    height: 100% !important;
-    right: 6px;
-}
-
-/* Foco no campo */
-.select2-container--default.select2-container--focus .select2-selection--single {
-    border-color: #3b82f6 !important; /* blue-500 */
-    box-shadow: 0 0 0 2px rgba(59,130,246,0.5) !important;
-}
-
-/* Input de busca (dropdown) */
-.select2-search__field {
-    color: #111827 !important;
-}
-
-/* 🔥 Foco no input de busca */
-.select2-container--open .select2-search__field:focus {
-    outline: none !important;
-    border: 1px solid #3b82f6 !important;
-    box-shadow: 0 0 0 2px rgba(59,130,246,0.5) !important;
-    border-radius: 0.375rem !important;
-}
-
-/* Dropdown */
-.select2-dropdown {
-    border-radius: 0.375rem !important;
-}
-
-/* Itens da lista */
-.select2-results__option {
-    padding: 8px !important;
-    color: #111827 !important;
-}
-
-/* Hover item */
-.select2-results__option--highlighted {
-    background-color: #2563eb !important; /* blue-600 */
-    color: #ffffff !important;
-}
-
-/* 🔥 GARANTIA FINAL - REMOVE QUALQUER RESQUÍCIO */
-.select2-container--default .select2-selection--single .select2-selection__rendered {
-    padding-left: 12px !important;
-}
-
-/* select2 herdado - COMPLETO */
-.select2-container.campo-herdado .select2-selection--single {
-    background-color: #f3f4f6 !important;
-    border-color: #d1d5db !important;
-    color: #374151 !important;
-    cursor: not-allowed;
-}
-
-/* texto interno */
-.select2-container.campo-herdado .select2-selection__rendered {
-    color: #374151 !important;
-}
-
-/* seta */
-.select2-container.campo-herdado .select2-selection__arrow {
-    opacity: 0.6;
-}
-

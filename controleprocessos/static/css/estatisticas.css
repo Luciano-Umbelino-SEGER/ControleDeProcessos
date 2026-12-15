@@ -1,0 +1,40 @@
+/* =========================================================
+   SIGEMP – estatisticas.css
+   Telas de estatística (carregado pelas 4 telas via {% block head %}).
+   Centralização do CSS – Entrega A. Origem: <style> de dashboard.html e estatisticaprocessos.html
+   (idênticos) e de comparativos.html e estatisticaprocessos_mapear.html (idênticos).
+   ========================================================= */
+
+.canvas-compact {
+    height: 310px !important;
+}
+
+.dashboard-container {
+    overflow-x: hidden;
+}
+
+.canvas-grafico {
+    height: 400px !important;
+}
+
+/* ---------------------------------------------------------
+   Regras de página dos painéis (decisão 2, opção C1):
+   valem na página inteira, inclusive na navbar, somente nas telas
+   cujo <body> tem a classe painel-estatistico (dashboard e estatística de processos).
+   :where() não soma especificidade: o comportamento é o mesmo do antigo <style> da página.
+   --------------------------------------------------------- */
+:where(.painel-estatistico) .bg-white {
+    background: linear-gradient(180deg, #ffffff, #fbfbfb);
+}
+
+:where(.painel-estatistico) .shadow {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+:where(.painel-estatistico) canvas {
+    transition: transform 0.15s ease;
+}
+
+:where(.painel-estatistico) canvas:hover {
+    transform: scale(1.02);
+}
