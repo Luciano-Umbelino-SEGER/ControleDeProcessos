@@ -182,11 +182,6 @@
     background-color: #f1f7ff !important; /* azul claro atual */
   }
 
-  /* mantém hover exatamente como estava */
-  .zebra-safe tbody tr:hover {
-    background-color: #e0efff !important; /* blue-100 */
-  }
-
   .pasta-icon {
     width: 30px;
     height: 30px;
@@ -226,3 +221,14 @@
     overflow: hidden;
   }
 
+
+/* =========================================================
+   REALCE DA LINHA AO PASSAR O MOUSE — padrão de todas as listagens
+   Uso: classe "realce-linhas" no <table>. O !important é necessário
+   para vencer o .bg-white do Bootstrap (também !important).
+   Fica no fim do arquivo para vencer o zebrado .zebra-safe pela ordem.
+   ========================================================= */
+.realce-linhas tbody tr:hover {
+  background-color: #dbeafe !important; /* blue-100 */
+  transition: background-color 150ms;
+}
