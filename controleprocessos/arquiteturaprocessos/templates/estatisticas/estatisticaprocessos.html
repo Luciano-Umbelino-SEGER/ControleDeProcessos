@@ -5,39 +5,18 @@
 Estatísticas de Processos
 {% endblock %}
 
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/estatisticas.css' %}">
+{% endblock %}
+
+{% block classe_body %} painel-estatistico{% endblock %}
+
 {% block body %}
 
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 
-<style>
-
-.canvas-compact{
-    height:310px !important;
-}
-
-.dashboard-container{
-    overflow-x:hidden;
-}
-
-.bg-white{
-    background:linear-gradient(180deg,#ffffff,#fbfbfb);
-}
-
-.shadow{
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
-}
-
-canvas{
-    transition:transform .15s ease;
-}
-
-canvas:hover{
-    transform:scale(1.02);
-}
-
-</style>
 
 <div class="container mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 dashboard-container">
 

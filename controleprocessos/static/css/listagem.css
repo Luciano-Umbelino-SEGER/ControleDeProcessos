@@ -1,0 +1,234 @@
+/* =========================================================
+   SIGEMP – listagem.css
+   Padrão de telas de listagem: barra de filtros e tabelas.
+   Centralização do CSS – Entrega A (regras copiadas sem alteração).
+   Origem: main.css (filtros) e table.css (tabelas).
+   ========================================================= */
+
+/* =========================================
+   PADRÃO DE BARRA DE FILTRO (SEM @apply)
+========================================= */
+
+.filtro-container {
+    width: 100%;
+    background-color: #f3f8ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.filtro-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: nowrap; /* 🔥 chave pra manter em 1 linha */
+    width: 100%;
+}
+
+.filtro-grupo {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    flex-wrap: nowrap; /* 🔥 evita quebrar linha */
+    overflow-x: auto;  /* 🔥 scroll horizontal se precisar */
+}
+
+.filtro-campo {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.filtro-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1e40af;
+    margin-bottom: 2px;
+}
+
+.filtro-input,
+.filtro-select {
+    padding: 4px 8px;              /* ⬅️ um pouco maior */
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;               /* ⬅️ meio termo */
+    height: 32px;                  /* ⬅️ mais confortável */
+    outline: none;
+    color: #111827;                /* 🔥 resolve o cinza */
+    background-color: white;
+}
+
+.filtro-input:focus,
+.filtro-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+}
+
+/* BOTÕES */
+.filtro-acoes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.filtro-botao {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.filtro-botao-primario {
+    background: #2563eb;
+    color: white;
+}
+
+.filtro-botao-primario:hover {
+    background: #1d4ed8;
+    color: white; /* 🔥 ESSENCIAL */
+}
+
+.filtro-botao-secundario {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.filtro-botao-secundario:hover {
+    background-color: #d1d5db;
+    color: #374151;
+}
+
+/* =========================================
+   MODO COMPACTO (TELA PROCESSOS)
+========================================= */
+
+.filtro-compacto .filtro-input,
+.filtro-compacto .filtro-select {
+    height: 29px;          /* antes 26px */
+    font-size: 13px;       /* antes 11px */
+    padding: 4px 7px;      /* leve aumento */
+}
+
+.filtro-compacto .filtro-label {
+    font-size: 12px;       /* antes 10px */
+}
+
+/* =========================================
+   PADRÃO GLOBAL DE TABELAS DE LISTAGEM
+   Referência: Arquitetura de Processos
+   ========================================= */
+
+/* Cabeçalho */
+.table-listagem thead th {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #1e40af; /* text-blue-800 */
+  padding-top: 0.75rem;   /* py-3 */
+  padding-bottom: 0.75rem;
+}
+
+/* Corpo */
+.table-listagem tbody td {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* =========================================
+   RESPIRO LATERAL – FORÇANDO PRIORIDADE
+   ========================================= */
+
+.table-listagem thead th:first-child,
+.table-listagem tbody td:first-child {
+  padding-left: 1.20rem !important; /* px-4 */
+}
+
+.table-listagem thead th:last-child,
+.table-listagem tbody td:last-child {
+  padding-right: 1rem !important; /* px-4 */
+}
+
+/* Centralizar o label da coluna Ações (somente o cabeçalho) */
+.table-listagem thead th:last-child {
+  text-align: center;
+}
+
+/* =========================================================
+   ARQUITETURA DE PROCESSOS (origem: <style> de arquiteturaprocessos.html)
+   Zebrado contínuo, ícones de pasta e truncamento do objetivo.
+   ========================================================= */
+  /* =========================================
+     ZEBRADO CONTÍNUO — PRIORIDADE MÁXIMA
+     (preserva ícones, contadores e JS)
+     ========================================= */
+
+  /* neutraliza qualquer bg vindo do Tailwind ou Django */
+  .zebra-safe tbody tr {
+    background-color: transparent !important;
+  }
+
+  /* zebrado contínuo real */
+  .zebra-safe tbody tr:nth-child(odd) {
+    background-color: #ffffff !important;
+  }
+
+  .zebra-safe tbody tr:nth-child(even) {
+    background-color: #f1f7ff !important; /* azul claro atual */
+  }
+
+  .pasta-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;   /* mantém proporção */
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+
+  .pasta-docs:hover .pasta-icon {
+    transform: scale(1.15);
+  }
+
+  .pasta-docs.aberta .pasta-icon {
+    transform: scale(1.9);
+  }
+
+  .pasta-vazia {
+      transform: scale(1.31);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+  }
+
+  .pasta-vazia-container:hover .pasta-vazia {
+      transform: scale(1.42);
+  }
+
+  /* Fonte base mais compacta para a tabela */
+  .zebra-safe td {
+    font-size: 0.8125rem;
+    line-height: 1.32;
+  }
+
+  /* Objetivo: limitar a 2 linhas com reticências */
+  .objetivo-truncate {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;   /* número de linhas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+
+/* =========================================================
+   REALCE DA LINHA AO PASSAR O MOUSE — padrão de todas as listagens
+   Uso: classe "realce-linhas" no <table>. O !important é necessário
+   para vencer o .bg-white do Bootstrap (também !important).
+   Fica no fim do arquivo para vencer o zebrado .zebra-safe pela ordem.
+   ========================================================= */
+.realce-linhas tbody tr:hover {
+  background-color: #dbeafe !important; /* blue-100 */
+  transition: background-color 150ms;
+}
