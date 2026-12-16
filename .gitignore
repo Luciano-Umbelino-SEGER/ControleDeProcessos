@@ -217,6 +217,7 @@ __marimo__/
 # Media (uploads dos usuários)
 media/
 controleprocessos/media/
+media_homolog/
 
 # Static gerado
 staticfiles/
