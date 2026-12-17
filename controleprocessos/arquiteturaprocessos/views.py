@@ -5,6 +5,7 @@ import os
 import re
 
 import hashlib
+import logging
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.files.storage import default_storage
@@ -31,6 +32,8 @@ from django.db.models.functions import TruncMonth
 from django.core.paginator import Paginator
 from django.conf import settings
 from django.views.decorators.clickjacking import xframe_options_sameorigin
+
+logger = logging.getLogger(__name__)
 
 from pathlib import Path
 from urllib.parse import unquote
@@ -422,17 +425,25 @@ def resetar_senha_usuario(request, pk):
             }
         )
 
-    except Exception as e:
-        messages.warning(
+    except Exception:
+        # Registra a causa real (ex.: servidor SMTP inacessível) no log do servidor
+        logger.exception(
+            "Falha ao enviar e-mail de redefinição de senha para o usuário %s",
+            usuario.username,
+        )
+        messages.error(
             request,
-            "Houve falha ao enviar o e-mail de redefinição de senha."
+            "Não foi possível enviar o e-mail de redefinição de senha. "
+            "Verifique a conexão com o servidor de e-mail e tente novamente."
         )
 
-    messages.success(
-        request,
-        f"Um link para redefinição de senha foi enviado para "
-        f"{usuario.get_full_name() or usuario.username}."
-    )
+    else:
+        # Só informa o envio quando ele realmente aconteceu
+        messages.success(
+            request,
+            f"Um link para redefinição de senha foi enviado para "
+            f"{usuario.get_full_name() or usuario.username}."
+        )
 
     return redirect("arquiteturaprocessos:cadastrousuarios")
 
@@ -3959,10 +3970,17 @@ class CriarUsuario(LoginRequiredMixin, PermissaoRequiredMixin, CreateView):
         # 🔐 Envio de e-mail para definição de senha
         try:
             definir_senha_e_enviar_email(user, reset=False)
-        except Exception as e:
+        except Exception:
+            # Registra a causa real (ex.: servidor SMTP inacessível) no log do servidor
+            logger.exception(
+                "Falha ao enviar e-mail de definição de senha para o usuário %s",
+                user.username,
+            )
             messages.warning(
                 self.request,
-                "Usuário criado, mas houve falha no envio do e-mail de definição de senha."
+                "Usuário criado, mas não foi possível enviar o e-mail de definição de senha. "
+                "Quando o servidor de e-mail estiver acessível, use a opção "
+                "\"Reenviar link de senha\" na edição do usuário."
             )
 
         # Telefones

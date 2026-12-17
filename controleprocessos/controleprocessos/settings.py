@@ -301,6 +301,8 @@ EMAIL_USE_SSL = env_bool("EMAIL_USE_SSL", default=False)
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "elpi@seger.es.gov.br")
+# Tempo máximo (segundos) de espera pelo servidor SMTP; evita tela travada se ele estiver inacessível
+EMAIL_TIMEOUT = env_int("EMAIL_TIMEOUT", default=10) or 10
 
 # Segurança: permitir PDF em iframe no mesmo domínio
 X_FRAME_OPTIONS = "SAMEORIGIN"
